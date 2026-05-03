@@ -1,5 +1,5 @@
 <?php
-require "../src/database.php";
+require_once "../src/database.php";
 
 function fetchAll($conn, $sql)
 {
@@ -53,7 +53,7 @@ $tables = [
 <body>
 	<main>
 		<?php foreach ($tables as [$label, $data]): ?>
-			<section class="section" id="<?= strtolower($label) ?>">
+			<section id="<?= strtolower($label) ?>">
 				<h1><?= htmlspecialchars($label) ?></h1>
 
 				<?php if (empty($data)): ?>
