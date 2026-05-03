@@ -1,0 +1,73 @@
+:root {
+	--bg: #ffffff;
+	--border: #bdbdbd;
+	--accent: #ffffff;
+	--text: #000000;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Arial";
+	font-size: 0.78rem;
+	min-height: 100vh;
+}
+
+/* ── Main content ── */
+main {
+	padding: 2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	white-space: nowrap;
+}
+
+thead tr {
+	background: #13131c;
+	border-bottom: 1px solid var(--border);
+}
+
+thead th {
+	padding: 0.55rem 0.9rem;
+	text-align: left;
+	color: var(--accent);
+	font-size: 0.68rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-weight: 500;
+}
+
+tbody tr {
+	border-bottom: 1px solid var(--border);
+	transition: background 0.1s;
+}
+
+tbody tr:last-child {
+	border-bottom: none;
+}
+
+tbody tr:hover {
+	background: rgba(255, 255, 255, 0.03);
+}
+
+tbody td {
+	padding: 0.48rem 0.9rem;
+	color: var(--text);
+	vertical-align: top;
+	max-width: 320px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
