@@ -1,5 +1,7 @@
 <?php
 require_once "../src/database.php";
+require_once "../src/auth.php";
+require_login();
 
 function fetchAll($conn, $sql)
 {
@@ -51,6 +53,9 @@ $tables = [
 </head>
 
 <body>
+
+	<?php require "nav.php"; ?>
+
 	<main>
 		<?php foreach ($tables as [$label, $data]): ?>
 			<section id="<?= strtolower($label) ?>">
