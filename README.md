@@ -1,6 +1,6 @@
 # Clutch-and-Drive
 
-A used car management web application, users will be able access the web application and either buy or sell cars. 
+A web-based used car management system where users can browse, buy, and sell vehicles online.
 
 built with PHP and MySQL
 ## Setup
@@ -9,9 +9,10 @@ built with PHP and MySQL
 
 ## How to Run
 1. Start XAMPP
-	Open the XAMPP Control Panel. Start **Apache** and **MySQL**
+	Open the XAMPP Control Panel.
+	- Start **Apache** and **MySQL**
 2. Configure the database
-	Open phpMyAdmin (http://localhost/phpmyadmin) create and populate the database.
+	- Open phpMyAdmin (http://localhost/phpmyadmin) create and populate the database.
 3. Start the web server
 	run start.bat
 	- If you're not on windows then this won't work.
