@@ -1,0 +1,1 @@
+c:\xampp\mysql\bin\mysql -u root < scripts\drop_database.sql
