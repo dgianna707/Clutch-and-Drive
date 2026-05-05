@@ -10,32 +10,7 @@ $error = "";
 if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
     $zipcode = trim($_GET["zipcode"]);
 
-    $sql = "
-        SELECT
-            v.vehicle_id,
-            v.brand,
-            v.model,
-            v.vehicle_year,
-            v.mileage,
-            v.exterior_color,
-            v.interior_color,
-            v.seating_capacity,
-            v.price,
-            v.body_style,
-            v.fuel_type,
-            v.drivetrain,
-            v.transmission,
-            s.store_name,
-            s.street_number,
-            s.street_name,
-            s.city,
-            s.state,
-            s.zip_code
-        FROM VEHICLE v
-        JOIN STORE s ON v.store_id = s.store_id
-        WHERE s.zip_code = ?
-        ORDER BY v.price ASC
-    ";
+    $sql = file_get_contents("../scripts/query_user.sql");
 
     $stmt = $conn->prepare($sql);
 
@@ -72,7 +47,8 @@ if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
             <h1>Search Vehicles by ZIP Code</h1>
 
             <form class="search-form" action="search.php" method="get">
-                <input type="text" name="zipcode" placeholder="Enter ZIP code" value="<?= htmlspecialchars($zipcode) ?>" required>
+                <input type="text" name="zipcode" placeholder="Enter ZIP code" value="<?= htmlspecialchars($zipcode) ?>"
+                    required>
                 <button type="submit">Search</button>
             </form>
         </section>

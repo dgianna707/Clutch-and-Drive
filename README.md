@@ -14,6 +14,9 @@ built with PHP and MySQL
 2. Configure the database
 	- Open phpMyAdmin (http://localhost/phpmyadmin) create and populate the database.
 3. Start the web server
-	run start.bat
+	run run.bat
 	- If you're not on windows then this won't work.
-3. Open (http://localhost:8000)
+3. Open (http://localhost:0800)
+
+## Other scripts
+- `drop-db.bat` resets the database (in the case of a schema change)

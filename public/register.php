@@ -12,8 +12,20 @@ $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$email = trim($_POST['email'] ?? '');
 	$password = ($_POST['password'] ?? '');
-
-	# todo
+	$firstname = trim($_POST['firstname'] ?? '');
+	$lastname = trim($_POST['lastname'] ?? '');
+	$address = trim($_POST['address'] ?? '');
+	$city = trim($_POST['city'] ?? 'city');
+	$state = trim($_POST['state'] ?? 'state');
+	$zipcode = trim($_POST['zipcode'] ?? '');
+	$phonenumber = trim($_POST['phonenumber'] ?? '');
+	if ($email == '' || $password == '' || $firstname == '' || $lastname == '' || $address == '' || $city == '' || $state == '' || $zipcode == '' || $phonenumber == '') {
+		$error = 'not all fields satisfied';
+	}
+	if ($error == null) {
+		$stmt = $conn->prepare(file_get_contents("../scripts/register.sql"));
+		$stmt->bind_param("s", $email);
+	}
 }
 ?>
 <!doctype html>
@@ -49,8 +61,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 					<label for="lastname">Last Name</label>
 					<input type="text" id="lastname" name="lastname" required>
 				</div>
-				<div class="form-group"><label for="address">Address</label><input type="text" id="address"
-						name="address" required="required"></div>
+				<div class="form-group">
+					<label for="street_number">Street Number</label>
+					<input type="text" id="address" name="street_number" required="required">
+				</div>
+				<div class="form-group">
+					<label for="street_name">Street Name</label>
+					
+				</div>
 				<div class="form-group"><label for="phonenumber">Phone Number</label><input type="text" id="phonenumber"
 						name="phonenumber" required="required"></div>
 				<div class="form-group">
@@ -63,6 +81,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 				<div class="form-group">
 					<label for="password">Password</label>
 					<input type="password" id="password" name="password" required>
+				</div>
+				<div class="form-group">
+					label for="confirmpassword">Confirm Password</label>
+					<input type="password" id="confirmpassword" name="confirmpassword" required>
 				</div>
 				<button type="submit">Submit</button>
 			</form>
