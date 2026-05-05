@@ -16,4 +16,4 @@ built with PHP and MySQL
 3. Start the web server
 	run start.bat
 	- If you're not on windows then this won't work.
-3. Open (http://localhost:8000)
+4. Open (http://localhost:8000)

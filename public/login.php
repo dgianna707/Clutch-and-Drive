@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $user = $stmt->get_result()->fetch_assoc();
 
-        if ($user && $password === $user['password_hash']) {
+        if ($user && password_verify($password, $user['password_hash'])) {
             login_user($user, $user['admin_id'] !== null);
             header('Location: /index.php');
             exit();
