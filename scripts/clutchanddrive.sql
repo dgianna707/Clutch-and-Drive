@@ -11,10 +11,9 @@ USE CarBusiness;
 -- USER table (parent for admin, seller, buyer logins)
 DROP TABLE IF EXISTS USER;
 CREATE TABLE USER (
-    user_id        int          not null AUTO_INCREMENT,
+    user_id        int          not null,
     email          varchar(100) not null,
-    password_encrypted boolean default false,
-    password  varchar(255) not null,
+    password_hash  varchar(255) not null,
     first_name     varchar(50)  not null,
     last_name      varchar(50)  not null,
     phone_number   varchar(15)  not null,
@@ -32,7 +31,7 @@ CREATE TABLE USER (
 -- ADMIN subclass of USER
 DROP TABLE IF EXISTS ADMIN;
 CREATE TABLE ADMIN (
-    user_id     int       not null AUTO_INCREMENT,
+    user_id     int       not null,
     created_at  timestamp default current_timestamp,
     CONSTRAINT pk_admin      primary key (user_id),
     CONSTRAINT fk_admin_user foreign key (user_id) references USER(user_id)
@@ -41,7 +40,7 @@ CREATE TABLE ADMIN (
 -- STORE table (manager_id FK added at end of script)
 DROP TABLE IF EXISTS STORE;
 CREATE TABLE STORE (
-    store_id       int          not null AUTO_INCREMENT,
+    store_id       int          not null,
     store_name     varchar(100) not null,
     street_number  varchar(10)  not null,
     street_name    varchar(100) not null,
@@ -56,7 +55,7 @@ CREATE TABLE STORE (
 -- STAFF table
 DROP TABLE IF EXISTS STAFF;
 CREATE TABLE STAFF (
-    staff_id      int          not null AUTO_INCREMENT,
+    staff_id      int          not null,
     first_name    varchar(50)  not null,
     last_name     varchar(50)  not null,
     email         varchar(100) not null,
@@ -70,7 +69,7 @@ CREATE TABLE STAFF (
 -- MANAGER subclass of STAFF
 DROP TABLE IF EXISTS MANAGER;
 CREATE TABLE MANAGER (
-    staff_id    int       not null AUTO_INCREMENT,
+    staff_id    int       not null,
     created_at  timestamp default current_timestamp,
     CONSTRAINT pk_manager       primary key (staff_id),
     CONSTRAINT fk_manager_staff foreign key (staff_id) references STAFF(staff_id)
@@ -79,7 +78,7 @@ CREATE TABLE MANAGER (
 -- VEHICLE table (cars in inventory)
 DROP TABLE IF EXISTS VEHICLE;
 CREATE TABLE VEHICLE (
-    vehicle_id        int            not null AUTO_INCREMENT,
+    vehicle_id        int            not null,
     brand             varchar(50)    not null,
     model             varchar(50)    not null,
     vehicle_year      int            not null,
@@ -102,7 +101,7 @@ CREATE TABLE VEHICLE (
 -- ELECTRIC_VEHICLE subclass (range in miles for EVs)
 DROP TABLE IF EXISTS ELECTRIC_VEHICLE;
 CREATE TABLE ELECTRIC_VEHICLE (
-    vehicle_id    int not null AUTO_INCREMENT,
+    vehicle_id    int not null,
     vehicle_range int not null,
     created_at    timestamp default current_timestamp,
     CONSTRAINT pk_electric_vehicle      primary key (vehicle_id),
@@ -112,7 +111,7 @@ CREATE TABLE ELECTRIC_VEHICLE (
 -- FUEL_VEHICLE subclass (mpg for gas/hybrid/diesel)
 DROP TABLE IF EXISTS FUEL_VEHICLE;
 CREATE TABLE FUEL_VEHICLE (
-    vehicle_id  int not null AUTO_INCREMENT,
+    vehicle_id  int not null,
     mpg         int not null,
     created_at  timestamp default current_timestamp,
     CONSTRAINT pk_fuel_vehicle      primary key (vehicle_id),
@@ -122,7 +121,7 @@ CREATE TABLE FUEL_VEHICLE (
 -- VEHICLE_CONDITION
 DROP TABLE IF EXISTS VEHICLE_CONDITION;
 CREATE TABLE VEHICLE_CONDITION (
-    vehicle_id      int not null AUTO_INCREMENT,
+    vehicle_id      int not null,
     condition_type  enum('certified pre-owned','no accidents','clean title','one owner') not null,
     created_at      timestamp default current_timestamp,
     CONSTRAINT pk_vehicle_condition      primary key (vehicle_id, condition_type),
@@ -132,7 +131,7 @@ CREATE TABLE VEHICLE_CONDITION (
 -- VEHICLE_FEATURE
 DROP TABLE IF EXISTS VEHICLE_FEATURE;
 CREATE TABLE VEHICLE_FEATURE (
-    vehicle_id    int not null AUTO_INCREMENT,
+    vehicle_id    int not null,
     feature_name  enum('backup camera','navigation','moonroof','parking sensors','third row seating','tow hitch') not null,
     created_at    timestamp default current_timestamp,
     CONSTRAINT pk_vehicle_feature      primary key (vehicle_id, feature_name),
@@ -142,7 +141,7 @@ CREATE TABLE VEHICLE_FEATURE (
 -- SALE_TRANSACTION
 DROP TABLE IF EXISTS SALE_TRANSACTION;
 CREATE TABLE SALE_TRANSACTION (
-    transaction_id  int           not null AUTO_INCREMENT,
+    transaction_id  int           not null,
     vehicle_id      int           not null,
     buyer_id        int           not null,
     seller_id       int           not null,
@@ -160,7 +159,7 @@ CREATE TABLE SALE_TRANSACTION (
 -- REVIEW table
 DROP TABLE IF EXISTS REVIEW;
 CREATE TABLE REVIEW (
-    review_id    int          not null AUTO_INCREMENT,
+    review_id    int          not null,
     vehicle_id   int          not null,
     user_id      int          not null,
     rating       int          not null,
@@ -174,23 +173,22 @@ CREATE TABLE REVIEW (
 
 
 -- Insert all records
+INSERT INTO USER VALUES (1,  'admin1@clutchanddrive.com',  'Admin@1234PassTS', 'Twilight',   'Sparkle',   '7145551001', '100', 'Main St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (2,  'admin2@clutchanddrive.com',  'Admin@5678PassJLC', 'Jamie',  'Lee-Curtis',     '7145551002', '200', 'Oak Ave',     NULL, 'Los Angeles', 'CA', '90001', DEFAULT);
+INSERT INTO USER VALUES (3,  'pgriffin@gmail.com', 'Sell@2026Peter',  'Peter',   'Thiel',   '7145552001', '301', 'Pine Rd',     '4B', 'Anaheim',     'CA', '92802', DEFAULT);
+INSERT INTO USER VALUES (4,  'chuu@gmail.com', 'Sell@2026Chuu',  'Chuu',   'Loona',    '7145552002', '305', 'Pine Rd',     NULL, 'Anaheim',     'CA', '92802', DEFAULT);
+INSERT INTO USER VALUES (5,  'msherm@gmail.com', 'Sell@2026CMike',  'Mike', 'Sherm',  '7145552003', '410', 'Cedar Ln',    NULL, 'Los Angeles', 'CA', '90002', DEFAULT);
+INSERT INTO USER VALUES (6,  'hkitty@gmail.com',    'Buyer!2026HelloK',   'Hello',   'Kitty',  '7145553001', '500', 'Maple St',    '12', 'Fullerton',   'CA', '92831', DEFAULT);
+INSERT INTO USER VALUES (7,  'ckeef@gmail.com',    'Buyer!2026ChiefK',   'Chief',   'Keef',  '7145553002', '510', 'Maple St',    NULL, 'Fullerton',   'CA', '92831', DEFAULT);
+INSERT INTO USER VALUES (8,  'mlee@gmail.com',    'Buyer!2026MarkL',   'Mark',   'Lee',  '7145553003', '620', 'Birch Dr',    NULL, 'Long Beach',  'CA', '90802', DEFAULT);
+INSERT INTO USER VALUES (9,  'gsatoru@gmail.com',    'Buyer!2026GojoS',    'Gojo',    'Satoru',   '7145553004', '700', 'Spruce Ave',  '7',  'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (10, 'sishihara@gmail.com',    'Buyer!2026SatomiI',   'Satomi',   'Ishihara',     '7145553005', '810', 'Walnut St',   NULL, 'Irvine',      'CA', '92602', DEFAULT);
+INSERT INTO USER VALUES (11, 'bduncan@gmail.com',    'Buyer!2026BobD',    'Bob',    'Duncan',   '7145553006', '11',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (12, 'suchiha@gmail.com',    'Buyer!2026SasukeU',    'Sasuke',    'Uchiha',  '7145553007', '22',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (13, 'jmama@gmail.com',    'Buyer!2026JoeM',    'Joe',    'Mama',  '7145553008', '33',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (14, 'mhawk@gmail.com',    'Buyer!2026MikeH',    'Mike',    'Hawk',   '7145553009', '44',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (15, 'cmastree0@gmail.com',   'Buyer!2026ChrisM',    'Chris',    'Mastree',    '7145553010', '55',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
 
-INSERT INTO USER VALUES (1,  'admin1@clutchanddrive.com', false, 'Admin@1234PassTS', 'Twilight',   'Sparkle',   '7145551001', '100', 'Main St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (2,  'admin2@clutchanddrive.com',  false, 'Admin@5678PassJLC', 'Jamie',  'Lee-Curtis',     '7145551002', '200', 'Oak Ave',     NULL, 'Los Angeles', 'CA', '90001', DEFAULT);
-INSERT INTO USER VALUES (3,  'pgriffin@gmail.com', false, 'Sell@2026Peter',  'Peter',   'Thiel',   '7145552001', '301', 'Pine Rd',     '4B', 'Anaheim',     'CA', '92802', DEFAULT);
-INSERT INTO USER VALUES (4,  'chuu@gmail.com', false, 'Sell@2026Chuu',  'Chuu',   'Loona',    '7145552002', '305', 'Pine Rd',     NULL, 'Anaheim',     'CA', '92802', DEFAULT);
-INSERT INTO USER VALUES (5,  'msherm@gmail.com', false, 'Sell@2026CMike',  'Mike', 'Sherm',  '7145552003', '410', 'Cedar Ln',    NULL, 'Los Angeles', 'CA', '90002', DEFAULT);
-INSERT INTO USER VALUES (6,  'hkitty@gmail.com',    false, 'Buyer!2026HelloK',   'Hello',   'Kitty',  '7145553001', '500', 'Maple St',    '12', 'Fullerton',   'CA', '92831', DEFAULT);
-INSERT INTO USER VALUES (7,  'ckeef@gmail.com',    false, 'Buyer!2026ChiefK',   'Chief',   'Keef',  '7145553002', '510', 'Maple St',    NULL, 'Fullerton',   'CA', '92831', DEFAULT);
-INSERT INTO USER VALUES (8,  'mlee@gmail.com',   false, 'Buyer!2026MarkL',   'Mark',   'Lee',  '7145553003', '620', 'Birch Dr',    NULL, 'Long Beach',  'CA', '90802', DEFAULT);
-INSERT INTO USER VALUES (9,  'gsatoru@gmail.com',   false, 'Buyer!2026GojoS',    'Gojo',    'Satoru',   '7145553004', '700', 'Spruce Ave',  '7',  'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (10, 'sishihara@gmail.com',    false,'Buyer!2026SatomiI',   'Satomi',   'Ishihara',     '7145553005', '810', 'Walnut St',   NULL, 'Irvine',      'CA', '92602', DEFAULT);
-INSERT INTO USER VALUES (11, 'bduncan@gmail.com',   false, 'Buyer!2026BobD',    'Bob',    'Duncan',   '7145553006', '11',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (12, 'suchiha@gmail.com',   false, 'Buyer!2026SasukeU',    'Sasuke',    'Uchiha',  '7145553007', '22',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (13, 'jmama@gmail.com',   false, 'Buyer!2026JoeM',    'Joe',    'Mama',  '7145553008', '33',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (14, 'mhawk@gmail.com',   false, 'Buyer!2026MikeH',    'Mike',    'Hawk',   '7145553009', '44',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (15, 'cmastree0@gmail.com',  false, 'Buyer!2026ChrisM',    'Chris',    'Mastree',    '7145553010', '55',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (16, "admin@gmail.com", false, 'admin', 'John', 'Doe', '1234567890', '1234', 'Main St', NULL, 'Los Angeles', 'CA', '90001', DEFAULT);
 INSERT INTO ADMIN  VALUES (1, DEFAULT);
 INSERT INTO ADMIN  VALUES (2, DEFAULT);
 

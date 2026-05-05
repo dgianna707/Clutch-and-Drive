@@ -10,7 +10,7 @@ if (!$conn) {
 }
 $check = $conn->query("SELECT SCHEMA_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = 'CarBusiness'");
 if ($check->num_rows === 0) {
-	$conn->multi_query(file_get_contents("../scripts/clutchanddrive.sql"));
+	$conn->multi_query(file_get_contents(__DIR__ . "/../scripts/clutchanddrive.sql"));
 	do {
 		if ($result = $conn->store_result()) {
 			$result->free();
