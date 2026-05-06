@@ -82,12 +82,27 @@ if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
                                 <th>Fuel</th>
                                 <th>Drivetrain</th>
                                 <th>Transmission</th>
+                                <th>MPG</th>
+                                <th>Range</th>
+                                <th>Condition</th>
+                                <th>Features</th>
                                 <th>Store</th>
                                 <th>Address</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($results as $row): ?>
+                                <?php
+                                $id = $row['vehicle_id'];
+
+                                $cond = $conn->query("SELECT condition_type FROM VEHICLE_CONDITION WHERE vehicle_id = $id");
+                                $conditions = [];
+                                while ($c = $cond->fetch_assoc()) $conditions[] = $c['condition_type'];
+
+                                $feat = $conn->query("SELECT feature_name FROM VEHICLE_FEATURE WHERE vehicle_id = $id");
+                                $features = [];
+                                while ($f = $feat->fetch_assoc()) $features[] = $f['feature_name'];
+                                ?>
                                 <tr>
                                     <td><?= htmlspecialchars($row["vehicle_id"]) ?></td>
                                     <td><?= htmlspecialchars($row["brand"]) ?></td>
@@ -102,6 +117,10 @@ if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
                                     <td><?= htmlspecialchars($row["fuel_type"]) ?></td>
                                     <td><?= htmlspecialchars($row["drivetrain"]) ?></td>
                                     <td><?= htmlspecialchars($row["transmission"]) ?></td>
+                                    <td><?= $row['mpg'] ?? '—' ?></td>
+                                    <td><?= $row['vehicle_range'] ?? '—' ?></td>
+                                    <td><?= implode(', ', $conditions) ?: '—' ?></td>
+                                    <td><?= implode(', ', $features)   ?: '—' ?></td>
                                     <td><?= htmlspecialchars($row["store_name"]) ?></td>
                                     <td>
                                         <?= htmlspecialchars($row["street_number"] . " " . $row["street_name"] . ", " . $row["city"] . ", " . $row["state"] . " " . $row["zip_code"]) ?>
