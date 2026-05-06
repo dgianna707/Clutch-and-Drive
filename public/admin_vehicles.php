@@ -44,7 +44,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $stores = $conn->query("SELECT store_id, store_name FROM STORE");
-$result = $conn->query("SELECT * FROM VEHICLE");
+
+// Fetches each vehicle along with its store name, MPG, and range.
+// Vehicles missing MPG (EVs) or range (gas cars) still show up — those fields just appear blank.
+$result = $conn->query("
+    SELECT v.*, s.store_name, fv.mpg, ev.vehicle_range
+    FROM VEHICLE v
+    JOIN STORE s                  ON v.store_id   = s.store_id
+    LEFT JOIN FUEL_VEHICLE fv     ON v.vehicle_id = fv.vehicle_id
+    LEFT JOIN ELECTRIC_VEHICLE ev ON v.vehicle_id = ev.vehicle_id
+");
 ?>
 
 <!doctype html>
@@ -95,27 +104,66 @@ $result = $conn->query("SELECT * FROM VEHICLE");
 		<table>
 			<thead>
 				<tr>
-					<?php while ($field = $result->fetch_field()): ?>
-						<th><?= htmlspecialchars($field->name) ?></th>
-					<?php endwhile; ?>
+					<th>ID</th>
+					<th>Store</th>
+					<th>Brand</th>
+					<th>Model</th>
+					<th>Year</th>
+					<th>Mileage</th>
+					<th>Ext. Color</th>
+					<th>Int. Color</th>
+					<th>Seats</th>
+					<th>Price</th>
+					<th>Body</th>
+					<th>Fuel</th>
+					<th>Drive</th>
+					<th>Trans</th>
+					<th>Available</th>
+					<th>MPG</th>
+					<th>Range (mi)</th>
+					<th>Condition</th>
+					<th>Features</th>
 					<th>Action</th>
 				</tr>
 			</thead>
 
 			<tbody>
-				<?php
-				$result = $conn->query("SELECT * FROM VEHICLE");
-				while ($row = $result->fetch_assoc()):
-				?>
-					<tr>
-						<?php foreach ($row as $val): ?>
-							<td><?= htmlspecialchars($val ?? "NULL") ?></td>
-						<?php endforeach; ?>
+				<?php while ($row = $result->fetch_assoc()): ?>
+					<?php
+					$id = $row['vehicle_id'];
 
+					$cond = $conn->query("SELECT condition_type FROM VEHICLE_CONDITION WHERE vehicle_id = $id");
+					$conditions = [];
+					while ($c = $cond->fetch_assoc()) $conditions[] = $c['condition_type'];
+
+					$feat = $conn->query("SELECT feature_name FROM VEHICLE_FEATURE WHERE vehicle_id = $id");
+					$features = [];
+					while ($f = $feat->fetch_assoc()) $features[] = $f['feature_name'];
+					?>
+					<tr>
+						<td><?= $row['vehicle_id'] ?></td>
+						<td><?= htmlspecialchars($row['store_name']) ?></td>
+						<td><?= htmlspecialchars($row['brand']) ?></td>
+						<td><?= htmlspecialchars($row['model']) ?></td>
+						<td><?= $row['vehicle_year'] ?></td>
+						<td><?= number_format($row['mileage']) ?></td>
+						<td><?= htmlspecialchars($row['exterior_color']) ?></td>
+						<td><?= htmlspecialchars($row['interior_color']) ?></td>
+						<td><?= $row['seating_capacity'] ?></td>
+						<td>$<?= number_format($row['price'], 2) ?></td>
+						<td><?= $row['body_style'] ?></td>
+						<td><?= $row['fuel_type'] ?></td>
+						<td><?= $row['drivetrain'] ?></td>
+						<td><?= $row['transmission'] ?></td>
+						<td><?= $row['is_available'] ? 'Yes' : 'No' ?></td>
+						<td><?= $row['mpg'] ?? '—' ?></td>          <!-- null for EVs, shows '—' -->
+						<td><?= $row['vehicle_range'] ?? '—' ?></td> <!-- null for non-EVs, shows '—' -->
+						<td><?= implode(', ', $conditions) ?: '—' ?></td> <!-- joins list into one string, or '—' if none -->
+						<td><?= implode(', ', $features)   ?: '—' ?></td> <!-- same for features -->
 						<td>
 							<form method="post">
 								<input type="hidden" name="action" value="delete">
-								<input type="hidden" name="vehicle_id" value="<?= htmlspecialchars($row["vehicle_id"]) ?>">
+								<input type="hidden" name="vehicle_id" value="<?= $row['vehicle_id'] ?>">
 								<button type="submit">Delete</button>
 							</form>
 						</td>
