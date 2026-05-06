@@ -10,7 +10,7 @@ $error = "";
 if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
     $zipcode = trim($_GET["zipcode"]);
 
-    $sql = file_get_contents("../scripts/query_user.sql");
+    $sql = file_get_contents(__DIR__ . "/../scripts/search_by_zipcode.sql");
 
     $stmt = $conn->prepare($sql);
 

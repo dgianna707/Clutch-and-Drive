@@ -16,17 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($email === '' || $password === '') {
         $error = 'Email and password are required.';
     } else {
-        $stmt = $conn->prepare(
-            "SELECT u.*, a.user_id AS admin_id
-             FROM USER u
-             LEFT JOIN ADMIN a ON u.user_id = a.user_id
-             WHERE u.email = ?"
-        );
-        $stmt->bind_param('s', $email);
-        $stmt->execute();
-        $user = $stmt->get_result()->fetch_assoc();
-
-        if ($user && $password === hash_password($user['password'], $user['password_encrypted'])) {
+        $user = authenticate($email, $password);
+        if ($user) {
             login_user($user, $user['admin_id'] !== null);
             header('Location: /index.php');
             exit();
@@ -63,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" required>
                 </div>
-                <button type="submit">Sign In</button>
+                <button type="submit">Submit</button>
             </form>
 
             <p>Don't have an account? <a href="/register.php">Register</a></p>

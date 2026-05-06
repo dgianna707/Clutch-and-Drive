@@ -1,7 +1,6 @@
 <?php
 require_once "../src/database.php";
 require_once "../src/auth.php";
-# go to http:localhost:800/login.php
 if (logged_in()) {
 	header("Location: /index.php");
 	exit();
@@ -14,17 +13,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$password = ($_POST['password'] ?? '');
 	$firstname = trim($_POST['firstname'] ?? '');
 	$lastname = trim($_POST['lastname'] ?? '');
-	$address = trim($_POST['address'] ?? '');
-	$city = trim($_POST['city'] ?? 'city');
-	$state = trim($_POST['state'] ?? 'state');
+	$phone = trim($_POST['phonenumber'] ?? '');
+	$street_number = trim($_POST['street_number'] ?? '');
+	$street_name = trim($_POST['street_name'] ?? '');
+	$apt_number = trim($_POST['apt_number'] ?? '') ?: null;
+	$city = trim($_POST['city'] ?? '');
+	$state = trim($_POST['state'] ?? '');
 	$zipcode = trim($_POST['zipcode'] ?? '');
 	$phonenumber = trim($_POST['phonenumber'] ?? '');
-	if ($email == '' || $password == '' || $firstname == '' || $lastname == '' || $address == '' || $city == '' || $state == '' || $zipcode == '' || $phonenumber == '') {
-		$error = 'not all fields satisfied';
-	}
-	if ($error == null) {
-		$stmt = $conn->prepare(file_get_contents("../scripts/register.sql"));
-		$stmt->bind_param("s", $email);
+	if ($email == '' || $password == '' || $firstname == '' || $lastname == '' || $street_number == '' || $street_name == '' || $city == '' || $state == '' || $zipcode == '' || $phonenumber == '') {
+		$error = 'All fields except apartment number are required.';
+	} else if ($password !== ($_POST['confirmpassword'] ?? '')) {
+		$error = 'Passwords do not match.';
+	} elseif (strlen($password) < 8) {
+		$error = 'Password must be at least 8 characters.';
+	} elseif (!preg_match('/[a-z]/', $password)) {
+		$error = 'Password must contain at least one lowercase letter.';
+	} elseif (!preg_match('/[A-Z]/', $password)) {
+		$error = 'Password must contain at least one uppercase letter.';
+	} elseif (!preg_match('/[0-9]/', $password)) {
+		$error = 'Password must contain at least one number.';
+	} elseif (!preg_match('/[-@$!%*?&]/', $password)) {
+		$error = 'Password must contain at least one special character. (@$!%*?&)';
+	} else {
+		$check = $conn->prepare("SELECT user_id FROM USER WHERE email = ?");
+		$check->bind_param("s", $email);
+		$check->execute();
+		$check->store_result();
+
+		if ($check->num_rows > 0) {
+			$error = 'Email is already registered.';
+		} else {
+			$hashed = password_hash($password, PASSWORD_DEFAULT);
+			$encrypted = 1;
+
+			$stmt = $conn->prepare("INSERT INTO USER (email, password_encrypted, password, first_name, last_name, phone_number, street_number, street_name, apt_number, city, state, zip_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+			$stmt->bind_param('sissssssssss',
+				$email, $encrypted, $hashed,
+				$firstname, $lastname, $phone,
+				$street_number, $street_name, $apt_number,
+				$city, $state, $zipcode
+			);
+
+			if ($stmt->execute()) {
+				header('Location: /login.php');
+				exit();
+			} else {
+				$error = 'Registration failed. Please try again.';
+			}
+		}
 	}
 }
 ?>
@@ -34,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Sign In - Clutch & Drive</title>
+	<title> Sign In- Clutch & Drive</title>
 	<link rel="stylesheet" href="index.css">
 </head>
 
@@ -63,27 +100,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 				</div>
 				<div class="form-group">
 					<label for="street_number">Street Number</label>
-					<input type="text" id="address" name="street_number" required="required">
+					<input type="text" id="street_number" name="street_number" required>
 				</div>
 				<div class="form-group">
 					<label for="street_name">Street Name</label>
-					
+					<input type="text" id="street_name" name="street_name" required>
 				</div>
-				<div class="form-group"><label for="phonenumber">Phone Number</label><input type="text" id="phonenumber"
-						name="phonenumber" required="required"></div>
+				<div class="form-group">
+					<label for="apt_number">Apartment Number <span>(optional)</span></label>
+					<input type="text" id="apt_number" name="apt_number">
+				</div>
+				<div class="form-group">
+					<label for="city">City</label>
+					<input type="text" id="city" name="city" required>
+				</div>
 				<div class="form-group">
 					<label for="state">State</label>
 					<select name="state" id="state">
-						<option value="ca">California</option>
+						<option value="CA">California</option>
 					</select>
 				</div>
-				<div class="form-group"><label for="zipcode">Zip Code</label></div>
+				<div class="form-group">
+					<label for="zipcode">Zip Code</label>
+					<input type="text" id="zipcode" name="zipcode" required>
+				</div>
+				<div class="form-group">
+					<label for="phonenumber">Phone Number</label>
+					<input type="text" id="phonenumber" name="phonenumber" required>
+				</div>
 				<div class="form-group">
 					<label for="password">Password</label>
 					<input type="password" id="password" name="password" required>
 				</div>
 				<div class="form-group">
-					label for="confirmpassword">Confirm Password</label>
+					<label for="confirmpassword">Confirm Password</label>
 					<input type="password" id="confirmpassword" name="confirmpassword" required>
 				</div>
 				<button type="submit">Submit</button>

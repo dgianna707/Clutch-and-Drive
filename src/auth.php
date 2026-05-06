@@ -30,7 +30,28 @@ function require_admin()
 
 function authenticate($user_email, $password)
 {
-    # todo
+    global $conn;
+    $stmt = $conn->prepare(
+        "SELECT u.*, a.user_id AS admin_id
+         FROM USER u
+         LEFT JOIN ADMIN a ON u.user_id = a.user_id
+         WHERE u.email = ?"
+    );
+    $stmt->bind_param("s", $user_email);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
+    if (!$user) {
+        return null;
+    }
+    if ($user["password_encrypted"]) {
+        $valid = password_verify($password, $user["password"]);
+    } else {
+        $valid = $password === $user["password"];
+    }
+    if ($valid) {
+        return $user;
+    }
+    return null;
 }
 
 function hash_password($password, $is_encrypted)
