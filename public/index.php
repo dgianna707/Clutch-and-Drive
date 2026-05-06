@@ -104,10 +104,10 @@ $colorMap = [
         .tiles article.style3 > .image:before,
         .tiles article.style4 > .image:before,
         .tiles article.style5 > .image:before,
-        .tiles article.style6 > .image:before { background-color: transparent !important; opacity: 0 !important; }
+        .tiles article.style6 > .image:before { background-color: var(--c4) !important; opacity: 0.5 !important; transition: opacity 0.3s ease !important; }
         .tiles article > .image:after { opacity: 0 !important; }
         body:not(.is-touch) .tiles article:hover > .image:before {
-            background-color: var(--c5) !important; opacity: 0.65 !important;
+            background-color: transparent !important; opacity: 0 !important;
         }
         .tiles article > a h2 { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.8), 0 0 24px rgba(0,0,0,0.4); }
         .tiles article > a .content p { color: var(--c1); }
