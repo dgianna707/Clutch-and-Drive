@@ -11,9 +11,10 @@ USE CarBusiness;
 -- USER table (parent for admin, seller, buyer logins)
 DROP TABLE IF EXISTS USER;
 CREATE TABLE USER (
-    user_id        int          not null,
+    user_id        int          not null AUTO_INCREMENT,
     email          varchar(100) not null,
-    password_hash  varchar(255) not null,
+    password_encrypted boolean  default false,
+    password       varchar(255) not null,
     first_name     varchar(50)  not null,
     last_name      varchar(50)  not null,
     phone_number   varchar(15)  not null,
@@ -173,21 +174,21 @@ CREATE TABLE REVIEW (
 
 
 -- Insert all records
-INSERT INTO USER VALUES (1,  'admin1@clutchanddrive.com',  'Admin@1234PassTS', 'Twilight',   'Sparkle',   '7145551001', '100', 'Main St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (2,  'admin2@clutchanddrive.com',  'Admin@5678PassJLC', 'Jamie',  'Lee-Curtis',     '7145551002', '200', 'Oak Ave',     NULL, 'Los Angeles', 'CA', '90001', DEFAULT);
-INSERT INTO USER VALUES (3,  'pgriffin@gmail.com', 'Sell@2026Peter',  'Peter',   'Thiel',   '7145552001', '301', 'Pine Rd',     '4B', 'Anaheim',     'CA', '92802', DEFAULT);
-INSERT INTO USER VALUES (4,  'chuu@gmail.com', 'Sell@2026Chuu',  'Chuu',   'Loona',    '7145552002', '305', 'Pine Rd',     NULL, 'Anaheim',     'CA', '92802', DEFAULT);
-INSERT INTO USER VALUES (5,  'msherm@gmail.com', 'Sell@2026CMike',  'Mike', 'Sherm',  '7145552003', '410', 'Cedar Ln',    NULL, 'Los Angeles', 'CA', '90002', DEFAULT);
-INSERT INTO USER VALUES (6,  'hkitty@gmail.com',    'Buyer!2026HelloK',   'Hello',   'Kitty',  '7145553001', '500', 'Maple St',    '12', 'Fullerton',   'CA', '92831', DEFAULT);
-INSERT INTO USER VALUES (7,  'ckeef@gmail.com',    'Buyer!2026ChiefK',   'Chief',   'Keef',  '7145553002', '510', 'Maple St',    NULL, 'Fullerton',   'CA', '92831', DEFAULT);
-INSERT INTO USER VALUES (8,  'mlee@gmail.com',    'Buyer!2026MarkL',   'Mark',   'Lee',  '7145553003', '620', 'Birch Dr',    NULL, 'Long Beach',  'CA', '90802', DEFAULT);
-INSERT INTO USER VALUES (9,  'gsatoru@gmail.com',    'Buyer!2026GojoS',    'Gojo',    'Satoru',   '7145553004', '700', 'Spruce Ave',  '7',  'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (10, 'sishihara@gmail.com',    'Buyer!2026SatomiI',   'Satomi',   'Ishihara',     '7145553005', '810', 'Walnut St',   NULL, 'Irvine',      'CA', '92602', DEFAULT);
-INSERT INTO USER VALUES (11, 'bduncan@gmail.com',    'Buyer!2026BobD',    'Bob',    'Duncan',   '7145553006', '11',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (12, 'suchiha@gmail.com',    'Buyer!2026SasukeU',    'Sasuke',    'Uchiha',  '7145553007', '22',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (13, 'jmama@gmail.com',    'Buyer!2026JoeM',    'Joe',    'Mama',  '7145553008', '33',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (14, 'mhawk@gmail.com',    'Buyer!2026MikeH',    'Mike',    'Hawk',   '7145553009', '44',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
-INSERT INTO USER VALUES (15, 'cmastree0@gmail.com',   'Buyer!2026ChrisM',    'Chris',    'Mastree',    '7145553010', '55',  'Elm St',      NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (1,  'admin1@clutchanddrive.com',  false, 'Admin@1234PassTS',   'Twilight', 'Sparkle',    '7145551001', '100', 'Main St',    NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (2,  'admin2@clutchanddrive.com',  false, 'Admin@5678PassJLC',  'Jamie',    'Lee-Curtis', '7145551002', '200', 'Oak Ave',    NULL, 'Los Angeles', 'CA', '90001', DEFAULT);
+INSERT INTO USER VALUES (3,  'pgriffin@gmail.com',         false, 'Sell@2026Peter',     'Peter',    'Thiel',      '7145552001', '301', 'Pine Rd',    '4B', 'Anaheim',     'CA', '92802', DEFAULT);
+INSERT INTO USER VALUES (4,  'chuu@gmail.com',             false, 'Sell@2026Chuu',      'Chuu',     'Loona',      '7145552002', '305', 'Pine Rd',    NULL, 'Anaheim',     'CA', '92802', DEFAULT);
+INSERT INTO USER VALUES (5,  'msherm@gmail.com',           false, 'Sell@2026CMike',     'Mike',     'Sherm',      '7145552003', '410', 'Cedar Ln',   NULL, 'Los Angeles', 'CA', '90002', DEFAULT);
+INSERT INTO USER VALUES (6,  'hkitty@gmail.com',           false, 'Buyer!2026HelloK',   'Hello',    'Kitty',      '7145553001', '500', 'Maple St',   '12', 'Fullerton',   'CA', '92831', DEFAULT);
+INSERT INTO USER VALUES (7,  'ckeef@gmail.com',            false, 'Buyer!2026ChiefK',   'Chief',    'Keef',       '7145553002', '510', 'Maple St',   NULL, 'Fullerton',   'CA', '92831', DEFAULT);
+INSERT INTO USER VALUES (8,  'mlee@gmail.com',             false, 'Buyer!2026MarkL',    'Mark',     'Lee',        '7145553003', '620', 'Birch Dr',   NULL, 'Long Beach',  'CA', '90802', DEFAULT);
+INSERT INTO USER VALUES (9,  'gsatoru@gmail.com',          false, 'Buyer!2026GojoS',    'Gojo',     'Satoru',     '7145553004', '700', 'Spruce Ave', '7',  'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (10, 'sishihara@gmail.com',        false, 'Buyer!2026SatomiI',  'Satomi',   'Ishihara',   '7145553005', '810', 'Walnut St',  NULL, 'Irvine',      'CA', '92602', DEFAULT);
+INSERT INTO USER VALUES (11, 'bduncan@gmail.com',          false, 'Buyer!2026BobD',     'Bob',      'Duncan',     '7145553006', '11',  'Elm St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (12, 'suchiha@gmail.com',          false, 'Buyer!2026SasukeU',  'Sasuke',   'Uchiha',     '7145553007', '22',  'Elm St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (13, 'jmama@gmail.com',            false, 'Buyer!2026JoeM',     'Joe',      'Mama',       '7145553008', '33',  'Elm St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (14, 'mhawk@gmail.com',            false, 'Buyer!2026MikeH',    'Mike',     'Hawk',       '7145553009', '44',  'Elm St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
+INSERT INTO USER VALUES (15, 'cmastree0@gmail.com',        false, 'Buyer!2026ChrisM',   'Chris',    'Mastree',    '7145553010', '55',  'Elm St',     NULL, 'Anaheim',     'CA', '92801', DEFAULT);
 
 INSERT INTO ADMIN  VALUES (1, DEFAULT);
 INSERT INTO ADMIN  VALUES (2, DEFAULT);
