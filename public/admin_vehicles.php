@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 	if ($_POST["action"] === "add") {
 		$stmt = $conn->prepare(
-			"INSERT INTO VEHICLE 
+			"INSERT INTO VEHICLE
 			(store_id, brand, model, vehicle_year, mileage, seating_capacity, price, body_style, fuel_type, drivetrain, transmission)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 		);
@@ -76,7 +76,7 @@ $result = $conn->query("
 		<form method="post">
 			<input type="hidden" name="action" value="add">
 
-    
+
             <select name="store_id" required>
                 <option value="">Select Store</option>
                 <?php while ($row = $stores->fetch_assoc()): ?>

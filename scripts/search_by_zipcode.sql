@@ -12,6 +12,7 @@ SELECT
 	v.fuel_type,
 	v.drivetrain,
 	v.transmission,
+	v.is_available,
 	fv.mpg,
 	ev.vehicle_range,
 	s.store_name,

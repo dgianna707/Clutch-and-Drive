@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             --c5: #2F2504;
         }
 
-        body { background: var(--c1); color: var(--c5); }
+        body { background: url("images/abstract-luxury-light-cream-beige-brown-like-cotton-silk-texture-pattern-background.jpg") center/cover fixed; color: var(--c5); min-height: 100vh; }
 
         /* ── Nav ── */
         .site-nav {

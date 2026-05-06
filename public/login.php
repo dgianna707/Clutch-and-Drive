@@ -43,6 +43,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Sign In - Clutch & Drive</title>
 
     <link rel="stylesheet" href="index.css">
+    <style>
+        :root { --c4:#594E36; --c5:#2F2504; }
+
+        .login-page {
+            background:
+                linear-gradient(
+                    rgba(47, 37, 4, 0.48),
+                    rgba(47, 37, 4, 0.68)
+                ),
+                url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+        .login-header h1 { color: var(--c5); }
+        .login-header p  { color: var(--c4); }
+        .form-group label { color: var(--c5); }
+        .form-group input:focus { border-color: var(--c4); box-shadow: 0 0 0 4px rgba(89,78,54,0.18); }
+        .login-btn { background: var(--c5); }
+        .login-btn:hover { background: var(--c4); }
+        .register-text { color: var(--c4); }
+        .register-text a { color: var(--c5); }
+    </style>
 </head>
 
 <body class="login-page">
