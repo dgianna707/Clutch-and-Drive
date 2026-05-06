@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-function logged_in()
+function is_logged_in()
 {
     return isset($_SESSION["user_id"]);
 }
@@ -13,7 +13,7 @@ function is_admin()
 
 function require_login()
 {
-    if (!logged_in()) {
+    if (!is_logged_in()) {
         header("Location: /login.php");
         exit();
     }

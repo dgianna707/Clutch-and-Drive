@@ -2,7 +2,7 @@
 require_once "../src/database.php";
 require_once "../src/auth.php";
 # go to http:localhost:800/login.php
-if (logged_in()) {
+if (is_logged_in()) {
     header("Location: /index.php");
     exit();
 }

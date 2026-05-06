@@ -1,7 +1,7 @@
 <?php
 require_once "../src/database.php";
 require_once "../src/auth.php";
-if (logged_in()) {
+if (is_logged_in()) {
 	header("Location: /index.php");
 	exit();
 }
@@ -33,8 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$error = 'Password must contain at least one uppercase letter.';
 	} elseif (!preg_match('/[0-9]/', $password)) {
 		$error = 'Password must contain at least one number.';
-	} elseif (!preg_match('/[-@$!%*?&]/', $password)) {
-		$error = 'Password must contain at least one special character. (@$!%*?&)';
+	} elseif (!preg_match('/[-@$!%*?&<>_\^]/', $password)) {
+		$error = 'Password must contain at least one special character. (@$!%*?&^_<>)';
 	} else {
 		$check = $conn->prepare("SELECT user_id FROM USER WHERE email = ?");
 		$check->bind_param("s", $email);
