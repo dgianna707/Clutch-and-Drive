@@ -38,7 +38,7 @@ if (isset($_GET["zipcode"]) && $_GET["zipcode"] !== "") {
 <body>
 
 
-
+    <?php require "nav.php"; ?>
     <div class="page-wrap">
         <div class="main-card">
             <h1 class="page-title">Search</h1>

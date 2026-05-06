@@ -8,9 +8,9 @@
             <a href="admin_vehicles.php">Admin Panel</a>
         <?php endif; ?>
         <?php if (is_logged_in()): ?>
-            <a href="logout.php">Logout</a>
+            <a href="logout.php" class="nav-logout">Logout</a>
         <?php else: ?>
-            <a href="register.php">Register</a>
+            <a href="register.php" class="nav-register">Register</a>
         <?php endif; ?>
     </div>
 </nav>

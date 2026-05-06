@@ -2583,7 +2583,7 @@ button,
 	font-weight: 900;
 	height: 3.5em;
 	letter-spacing: 0.35em;
-	line-height: 3.45em;
+	/* line-height: 3.45em; */
 	overflow: hidden;
 	padding: 0 1.25em 0 1.6em;
 	text-align: center;
@@ -3562,4 +3562,17 @@ body.is-menu-visible #menu .close {
 	color: var(--c3);
 	font-size: 0.85rem;
 	margin: 0.75rem 0 0.3rem;
+}
+
+#addVehicleModal form {
+	display: grid;
+	gap: 0.75rem 1.5rem;
+}
+
+form input {
+	background: var(--c4);
+	border: none;
+}
+form input::placeholder {
+	color: var(--c2);
 }

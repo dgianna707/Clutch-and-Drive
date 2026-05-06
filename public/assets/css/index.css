@@ -56,6 +56,35 @@ body {
 .site-nav .nav-links a:hover {
 	color: var(--c1);
 }
+.site-nav .nav-links .nav-logout,
+.site-nav .nav-links .nav-register {
+	padding: 0.5rem 1.2rem;
+	border-radius: 6px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+}
+.site-nav .nav-links .nav-logout {
+	background-color: rgba(220, 53, 69, 0.15);
+	color: #ff6b6b;
+	border: 1px solid #ff6b6b;
+}
+.site-nav .nav-links .nav-logout:hover {
+	background-color: #ff6b6b;
+	color: white;
+	text-decoration: none;
+}
+.site-nav .nav-links .nav-register {
+	background-color: rgba(40, 167, 69, 0.15);
+	color: #51cf66;
+	border: 1px solid #51cf66;
+}
+.site-nav .nav-links .nav-register:hover {
+	background-color: #51cf66;
+	color: white;
+	text-decoration: none;
+}
 
 #main .inner > header {
 	padding-top: 3em;

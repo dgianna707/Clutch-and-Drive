@@ -42,28 +42,167 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Sign In - Clutch & Drive</title>
 
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="assets/css/main.css">
     <style>
-        :root { --c4:#594E36; --c5:#2F2504; }
-
-        .login-page {
-            background:
-                linear-gradient(
-                    rgba(47, 37, 4, 0.48),
-                    rgba(47, 37, 4, 0.68)
-                ),
-                url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
-            background-size: cover;
-            background-position: center;
+        :root {
+            --primary: #2F2504;
+            --primary-light: #594E36;
+            --accent: #d0ddd7;
+            --error: #dc3545;
+            --success: #28a745;
         }
-        .login-header h1 { color: var(--c5); }
-        .login-header p  { color: var(--c4); }
-        .form-group label { color: var(--c5); }
-        .form-group input:focus { border-color: var(--c4); box-shadow: 0 0 0 4px rgba(89,78,54,0.18); }
-        .login-btn { background: var(--c5); }
-        .login-btn:hover { background: var(--c4); }
-        .register-text { color: var(--c4); }
-        .register-text a { color: var(--c5); }
+
+        body.login-page {
+            background: linear-gradient(135deg, #2F2504 0%, #594E36 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .login-main {
+            width: 100%;
+            padding: 2rem;
+        }
+
+        .login-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 3rem 2.5rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .error {
+            background-color: #fee;
+            color: var(--error);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--error);
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(47, 37, 4, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .login-btn {
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 15px rgba(47, 37, 4, 0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(47, 37, 4, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .register-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .register-text a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .login-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .login-header p {
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 
