@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$hashed = password_hash($password, PASSWORD_DEFAULT);
 			$encrypted = 1;
 
-			$stmt = $conn->prepare("INSERT INTO USER (email, password_encrypted, password, first_name, last_name, phone_number, street_number, street_name, apt_number, city, state, zip_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+			$stmt = $conn->prepare(file_get_contents(__DIR__ . "/../scripts/register.sql"));
 			$stmt->bind_param('sissssssssss',
 				$email, $encrypted, $hashed,
 				$firstname, $lastname, $phone,

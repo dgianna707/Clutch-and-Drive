@@ -1,2 +1,2 @@
-INSERT INTO USER (email, password_encrypted, password, first_name, last_name, phone_number, street_number, street_name, apt_number, city, state, zip_code, created_at)
-VALUES (?, 'password123', '123 Main St', 'John', 'Doe');
+INSERT INTO USER (email, password_encrypted, password, first_name, last_name, phone_number, street_number, street_name, apt_number, city, state, zip_code)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

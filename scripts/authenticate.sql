@@ -1,1 +1,0 @@
-SELECT password, password_encrypted from USER where email = ?
