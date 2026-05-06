@@ -111,6 +111,8 @@ $colorMap = [
         }
         .tiles article > a h2 { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.8), 0 0 24px rgba(0,0,0,0.4); }
         .tiles article > a .content p { color: var(--c1); }
+        body:not(.is-touch) .tiles article:hover > a h2 { text-shadow: 0 4px 16px rgba(0,0,0,1), 0 2px 40px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,1); }
+        body:not(.is-touch) .tiles article:hover > a .content p { text-shadow: 0 3px 12px rgba(0,0,0,1), 0 1px 30px rgba(0,0,0,0.95), 0 0 50px rgba(0,0,0,0.8); color: #fff; }
 
         .reviews-section { background: var(--c5); padding: 4em 0; }
         .reviews-inner { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
