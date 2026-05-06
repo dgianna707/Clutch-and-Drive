@@ -16,7 +16,7 @@ built with PHP and MySQL
 3. Start the web server
 	run run.bat
 	- If you're not on windows then this won't work.
-3. Open (http://localhost:0800)
+3. Open (http://localhost:8000)
 
 ## Other scripts
 - `drop-db.bat` resets the database (in the case of a schema change)
