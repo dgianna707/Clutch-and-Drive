@@ -405,7 +405,7 @@ INSERT INTO REVIEW VALUES (9004, 1033,  8, 5, 'Verily, I embarked upon a noble q
 white as the snows of the northern realm. This electric stallion required only the lightning-stones
 of the charging port to gallop two hundred and seventy and two miles. I shall recommend this fine 
 establishment unto all the lords and ladies of my acquaintance.', DEFAULT);
-INSERT INTO REVIEW VALUES (9005, 2003,  9, 4, 'Great place to go to buy or sell yer cars, hefty establishment they have!',         DEFAULT);
+INSERT INTO REVIEW VALUES (9005, 2003,  7, 4, 'Great place to go to buy or sell yer cars, hefty establishment they have!',         DEFAULT);
 
 
 
