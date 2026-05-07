@@ -1,0 +1,459 @@
+:root {
+	--bg: #ffffff;
+	--border: #bdbdbd;
+	--accent: #ffffff;
+	--text: #000000;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	padding-top: 30px;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Arial";
+	font-size: 0.78rem;
+	min-height: 100vh;
+}
+
+/* ── Main content ── */
+main {
+	padding: 2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	white-space: nowrap;
+}
+
+thead tr {
+	background: #13131c;
+	border-bottom: 1px solid var(--border);
+}
+
+thead th {
+	padding: 0.55rem 0.9rem;
+	text-align: left;
+	color: var(--accent);
+	font-size: 0.68rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-weight: 500;
+}
+
+tbody tr {
+	border-bottom: 1px solid var(--border);
+	transition: background 0.1s;
+}
+
+tbody tr:last-child {
+	border-bottom: none;
+}
+
+tbody tr:hover {
+	background: rgba(255, 255, 255, 0.03);
+}
+
+tbody td {
+	padding: 0.48rem 0.9rem;
+	color: var(--text);
+	vertical-align: top;
+	max-width: 320px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.top-nav {
+	position: fixed;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 100%;
+	max-width: 9999px;
+	z-index: 100;
+	background: #13131c;
+	padding: 0.85rem 2rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1.2rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.nav-right {
+	margin-left: auto;
+}
+
+.top-nav a {
+	color: #ffffff;
+	text-decoration: none;
+	font-size: 0.8rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.top-nav a:hover {
+	text-decoration: underline;
+}
+
+.search-form {
+	display: flex;
+	gap: 0.6rem;
+	margin-top: 1rem;
+}
+
+.search-form input {
+	padding: 0.55rem 0.7rem;
+	border: 1px solid var(--border);
+	font-size: 0.85rem;
+}
+
+.search-form button {
+	padding: 0.55rem 0.9rem;
+	border: 1px solid #13131c;
+	background: #13131c;
+	color: white;
+	cursor: pointer;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.72)
+        ),
+
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* CENTER EVERYTHING */
+
+.login-main {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+/* LOGIN CARD */
+
+.login-section {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 55px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(6px);
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+
+    text-align: center;
+}
+
+/* HEADER */
+
+.login-header {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    margin: 0;
+
+    font-size: 68px;
+
+    font-weight: 900;
+
+    color: #111;
+
+    letter-spacing: 2px;
+}
+
+.login-header p {
+    margin-top: 18px;
+
+    color: #555;
+
+    font-size: 24px;
+
+    line-height: 1.5;
+}
+
+/* FORM */
+
+form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 22px;
+
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-weight: bold;
+
+    color: #222;
+
+    font-size: 22px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 22px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 14px;
+
+    font-size: 22px;
+
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+
+    border-color: #111;
+
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
+}
+
+/* BUTTON */
+
+.login-btn {
+    width: 100%;
+
+    padding: 22px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #111;
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.login-btn:hover {
+    background: #333;
+
+    transform: translateY(-2px);
+}
+
+/* REGISTER */
+
+.register-text {
+    text-align: center;
+
+    margin-top: 30px;
+
+    color: #444;
+
+    font-size: 22px;
+}
+
+.register-text a {
+    color: #111;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+/* ERROR MESSAGE */
+
+.error {
+    background: #ffe6e6;
+
+    color: #b00020;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+/* =========================
+   MODERN SEARCH BAR
+========================= */
+
+.search-hero {
+    min-height: 70vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px 30px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.72)
+        ),
+
+        url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 850px;
+
+    padding: 65px;
+
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+
+    text-align: center;
+}
+
+.search-box h1 {
+    margin: 0;
+
+    font-size: 72px;
+    font-weight: 900;
+
+    color: #111;
+
+    letter-spacing: 2px;
+}
+
+.search-box p {
+    margin-top: 20px;
+
+    font-size: 24px;
+
+    color: #555;
+
+    line-height: 1.5;
+}
+
+.search-form {
+    margin-top: 40px;
+
+    display: flex;
+    gap: 18px;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    flex: 1;
+
+    min-width: 280px;
+
+    padding: 24px;
+
+    border: 1px solid #ccc;
+    border-radius: 16px;
+
+    font-size: 24px;
+
+    box-sizing: border-box;
+
+    transition: 0.25s ease;
+}
+
+.search-form input:focus {
+    outline: none;
+
+    border-color: #111;
+
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.12);
+}
+
+.search-form button {
+    padding: 24px 38px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #111;
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.search-form button:hover {
+    background: #333;
+
+    transform: translateY(-2px);
+}
