@@ -53,7 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         body.login-page {
-            background: linear-gradient(135deg, #2F2504 0%, #594E36 100%);
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.55),
+                rgba(0, 0, 0, 0.72)
+            ),
+            url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -159,12 +163,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 0.5rem;
-            box-shadow: 0 4px 15px rgba(47, 37, 4, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .login-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(47, 37, 4, 0.3);
+            box-shadow: 0 6px 20px rgba(56, 56, 56, 0.84);
         }
 
         .login-btn:active {
