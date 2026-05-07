@@ -45,8 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/css/main.css">
     <style>
         :root {
-            --primary: #2F2504;
-            --primary-light: #594E36;
+            --primary: #000000;
+            --primary-light: #000000;
             --accent: #d0ddd7;
             --error: #dc3545;
             --success: #28a745;
